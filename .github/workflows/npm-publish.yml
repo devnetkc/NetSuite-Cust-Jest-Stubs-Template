@@ -8,6 +8,9 @@ name: Publish @vnetwork-solutions/ns-custom-stubs-template
 on:
   release:
     types: [created]
+permissions:
+  contents: read
+
 jobs:
   run:
     name: Publish Package
@@ -16,9 +19,9 @@ jobs:
       NPM_TOKEN: ${{secrets.NPM_TOKEN}}
     steps:
       - name: Checkout repo
-        uses: actions/checkout@v3
+        uses: actions/checkout@a37ce9120846195fa4ece8f58b268e6043cb2f26 # v3
       - name: Set up Node.js
-        uses: actions/setup-node@v3
+        uses: actions/setup-node@3235b876344d2a9aa001b8d1453c930bba69e610 # v3
         with:
           node-version: 16
       - name: Clean install npm dependencies
