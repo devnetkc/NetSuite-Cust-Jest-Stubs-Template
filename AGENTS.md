@@ -5,6 +5,7 @@ This project was written before them: new work follows them, and old code is not
 
 ## This project
 
-- Tests: `npm ci`, then `npm test` (Jest), on Node 24.
+- Tests: `npm ci`, then `npm test` (Jest). They pass on Node 24.
+- Node: the workflows still use Node 16, which no longer gets security updates, because the documentation tools (`jsdoc` and its helpers) fail on Node 24.
 - Docs: run `npm run docs` on your branch and commit the result. The pipelines no longer commit for you.
 - Publishing: a GitHub release publishes the package.
