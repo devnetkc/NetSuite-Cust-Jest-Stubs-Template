@@ -32,7 +32,7 @@ Use `npm run <script>` to execute various commands for the project
 
 Azure yaml pipeline files are provided in [`.ci/workflows`](./.ci/workflows).
 
-- [`azure-pipelines-docs.yml`](./.ci/workflows/azure-pipelines-docs.yml) -- Generates documentation, commits,and pushes back to current PR/branch
+- [`azure-pipelines-docs.yml`](./.ci/workflows/azure-pipelines-docs.yml) -- Generates documentation and reports what changed
 
 
 
