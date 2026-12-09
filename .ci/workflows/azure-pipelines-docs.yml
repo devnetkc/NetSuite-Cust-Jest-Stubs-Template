@@ -1,16 +1,10 @@
 # @format
 
 # Azure Pipelines -- Generate project documentation
-# @description: Generates documentation based on code in project, then commits changes to PR/branch. Uses variables to set git user for commits.
-# Git User:$(CI_GIT_USER)
-# Git Email:$(CI_GIT_EMAIL)
+# @description: Generates documentation from the code and reports what changed. It does not commit or push.
 # https://aka.ms/yaml
 
 variables:
-  - name: CI_GIT_USER
-    value: CHANGE ME NAME
-  - name: CI_GIT_EMAIL
-    value: change@this.com
 
 trigger:
   branches:
@@ -27,12 +21,8 @@ pool:
 steps:
   - checkout: self
     clean: true
-    persistCredentials: true
+    persistCredentials: false
   - script: |
-      git config user.email "$(CI_GIT_EMAIL)" && git config user.name "$(CI_GIT_NAME)"
-      git checkout -b $(Build.SourceBranchName)
       npm i
       npm run docs
-      git add -A
-      git commit -m "📝 Updating Docs [ci skip]"
-      git push --set-upstream origin $(Build.SourceBranchName)
+      git status --short
